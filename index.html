@@ -1,6 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Ersa Meilia</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314183d'/%3E%3Ctext x='32' y='47' font-family='Georgia%2Cserif' font-size='44' text-anchor='middle' fill='%23f5c518'%3EE%3C/text%3E%3C/svg%3E">
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><style>[hidden]{display:none!important}img{max-width:100%}</style></head><body style='margin:0'><title>Ersa Meilia</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -180,7 +181,8 @@ h4 { font: 500 .72rem var(--font-mono); letter-spacing: .08em; text-transform: u
 .thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .thumb { display: block; width: 100%; padding: 0; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; overflow: hidden; cursor: zoom-in; color: var(--ink); font: inherit; transition: transform .15s, box-shadow .15s; }
 .thumb:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-.thumb .im { display: block; aspect-ratio: 4 / 3; background: #fff; }
+.thumb .im { display: block; aspect-ratio: 4 / 3; background: #fff; position: relative; }
+.pg-badge { position: absolute; right: .45rem; bottom: .45rem; padding: .15rem .5rem; border-radius: 999px; background: rgba(20,24,48,.82); color: #fff; font: 500 .68rem var(--font-mono); }
 .thumb img { width: 100%; height: 100%; object-fit: contain; }
 .thumb.photo .im img { object-fit: cover; }
 .thumb .cap { display: block; padding: .5rem .65rem .6rem; }
@@ -510,17 +512,28 @@ details > div { padding: 0 0 1rem; color: var(--muted); max-width: 38rem; }
 @media (max-width: 520px) { .flist { grid-template-columns: minmax(0, 1fr); } }
 
 /* continuously scrolling photo strip in popups */
-.mq { overflow: hidden; margin: 1.1rem -.25rem 0; padding: .25rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-.mq-track { display: flex; width: max-content; animation: mq calc(var(--n) * 3.4s) linear infinite; }
-.mq:hover .mq-track, .mq:focus-within .mq-track { animation-play-state: paused; }
-@keyframes mq { to { transform: translateX(-50%); } }
+.mq { overflow-x: auto; overflow-y: hidden; margin: 1.1rem -.25rem 0; padding: .25rem; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; }
+.mq::-webkit-scrollbar { display: none; }
+.mq-track { display: flex; width: max-content; }
+.mq-wrap { position: relative; }
+.mq.mq-scroll { --fl: 5%; --fr: 5%; cursor: grab; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); }
+.mq.mq-scroll.at-start { --fl: 0%; }
+.mq.mq-scroll.at-end { --fr: 0%; }
+.mq-nav { display: none; position: absolute; top: calc(50% - 1.4rem); z-index: 2; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 400 1.5rem/1 var(--font-sans, inherit); padding: 0 0 .15rem; cursor: pointer; box-shadow: var(--shadow); align-items: center; justify-content: center; }
+.mq-nav.prev { left: .1rem; } .mq-nav.next { right: .1rem; }
+.mq-wrap-scroll .mq-nav { display: flex; }
+.mq-wrap-scroll.no-prev .mq-nav.prev, .mq-wrap-scroll.no-next .mq-nav.next { display: none; }
+.mq-nav:hover { border-color: var(--ink); }
+.mq.drag { cursor: grabbing; user-select: none; }
+.mq.drag .mq-i { pointer-events: none; }
+.mq.mq-static { overflow-x: hidden; }
 .mq-i { flex: none; width: 13.5rem; margin-right: .85rem; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); cursor: zoom-in; text-align: left; color: var(--ink); font: inherit; display: flex; flex-direction: column; }
 .mq-i .im { display: block; aspect-ratio: 4 / 3; background: #fff; }
 .mq-i img { width: 100%; height: 100%; object-fit: contain; }
 .mq-i.photo img { object-fit: cover; }
 .mq-i .cap { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding: .45rem .65rem .55rem; font-size: .78rem; line-height: 1.35; min-height: 2.9rem; }
 .mq-i:hover { border-color: var(--ink); }
-@media (prefers-reduced-motion: reduce) { .mq { overflow-x: auto; } .mq-track { animation: none; } .mq-i[aria-hidden="true"] { display: none; } .cs .cs-i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cs .cs-i { transition: none; } }
 .pd-gal .mq { margin-top: 1.25rem; }
 
 @media (min-width: 821px) { .stackcards { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
@@ -534,7 +547,7 @@ details > div { padding: 0 0 1rem; color: var(--muted); max-width: 38rem; }
       <a href="#experience"><span lang="en">Experience</span><span lang="id">Pengalaman</span></a>
       <a href="#qa"><span lang="en">QA</span><span lang="id">QA</span></a>
       <a href="#projects"><span lang="en">Projects</span><span lang="id">Proyek</span></a>
-      <a href="#evidence"><span lang="en">Evidence</span><span lang="id">Bukti</span></a>
+      <a href="#evidence"><span lang="en">Certificates</span><span lang="id">Sertifikat</span></a>
       <a href="#contact"><span lang="en">Contact</span><span lang="id">Kontak</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -602,7 +615,7 @@ details > div { padding: 0 0 1rem; color: var(--muted); max-width: 38rem; }
     pause: T("Pause slideshow", "Jeda slideshow"), play: T("Play slideshow", "Putar slideshow"), zoom: T("Open larger", "Perbesar"),
     cert: T("View certificate", "Lihat sertifikat"), skill: T("Skill I built here", "Keahlian yang saya asah"),
     qaFull: T("See the full flow", "Lihat alur lengkap"), webP: T("Web project", "Proyek web"), mobP: T("Mobile project", "Proyek mobile"),
-    shots: T("Screenshots", "Tangkapan layar")
+    shots: T("Screenshots", "Tangkapan layar"), page: T("Page", "Halaman"), pages: T("pages", "halaman")
   };
   function img(id) { var m = MEDIA[id]; return (m && m.file) ? m.file : "img/" + id + ".jpg"; }
   function A(k) { return '<a href="' + esc(k.u) + '"' + (/^https?:/i.test(k.u) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(L(k.l)) + "</a>"; }
@@ -644,7 +657,8 @@ details > div { padding: 0 0 1rem; color: var(--muted); max-width: 38rem; }
 
   function thumbHTML(id, act) {
     var m = MEDIA[id]; if (!m) return "";
-    return '<button type="button" class="thumb' + (m.photo ? " photo" : "") + '" ' + act + '><span class="im"><img loading="lazy" src="' + esc(img(id)) + '" alt=""></span><span class="cap"><b>' + esc(L(m.title)) + "</b><small>" + esc(L(m.sub)) + "</small></span></button>";
+    var pg = (m.pages && m.pages.length > 1) ? '<span class="pg-badge">' + m.pages.length + " " + esc(L(UI.pages)) + "</span>" : "";
+    return '<button type="button" class="thumb' + (m.photo ? " photo" : "") + '" ' + act + '><span class="im"><img loading="lazy" src="' + esc(img(id)) + '" alt="">' + pg + '</span><span class="cap"><b>' + esc(L(m.title)) + "</b><small>" + esc(L(m.sub)) + "</small></span></button>";
   }
   function courseHTML(c, e) {
     var idx = Math.max(0, e.evidence.indexOf(c.cert));
@@ -673,15 +687,68 @@ details > div { padding: 0 0 1rem; color: var(--muted); max-width: 38rem; }
   }
   function mqHTML(list, attr) {
     var n = list.length; if (!n) return "";
-    var base = list.slice(); while (base.length < 8) base = base.concat(list);
-    function one(dup) {
-      return base.map(function (it, k) {
-        var hide = dup || k >= n;
-        return '<button type="button" class="mq-i' + (it.photo ? " photo" : "") + '" ' + attr(k % n) + (hide ? ' tabindex="-1" aria-hidden="true"' : "") + '><span class="im"><img loading="lazy" src="' + esc(it.src) + '" alt=""></span><span class="cap">' + esc(L(it.title)) + "</span></button>";
-      }).join("");
-    }
-    return '<div class="mq" style="--n:' + base.length + '"><div class="mq-track">' + one(false) + one(true) + "</div></div>";
+    var items = list.map(function (it, k) {
+      return '<button type="button" class="mq-i' + (it.photo ? " photo" : "") + '" ' + attr(k) + '><span class="im"><img loading="lazy" src="' + esc(it.src) + '" alt=""></span><span class="cap">' + esc(L(it.title)) + "</span></button>";
+    }).join("");
+    return '<div class="mq-wrap"><div class="mq" data-n="' + n + '"><div class="mq-track">' + items + '</div></div><button type="button" class="mq-nav prev" data-mqnav="-1" aria-label="' + esc(L(UI.prev)) + '">&lsaquo;</button><button type="button" class="mq-nav next" data-mqnav="1" aria-label="' + esc(L(UI.next)) + '">&rsaquo;</button></div>';
   }
+  var mqRaf = 0, mqList = [];
+  function mqEdges(m) {
+    var w = m.parentNode, max = m.scrollWidth - m.clientWidth, x = m.scrollLeft;
+    m.classList.toggle("at-start", x <= 2); m.classList.toggle("at-end", x >= max - 2);
+    w.classList.toggle("no-prev", x <= 2); w.classList.toggle("no-next", x >= max - 2);
+  }
+  function initMqs() {
+    mqList = [];
+    [].slice.call(document.querySelectorAll("#dlgBody .mq")).forEach(function (m) {
+      if (m.dataset.ready) return; m.dataset.ready = "1";
+      var w = m.parentNode;
+      if (m.scrollWidth <= m.clientWidth + 2) { m.classList.add("mq-static"); w.classList.add("mq-wrap-static"); return; }
+      m.classList.add("mq-scroll"); w.classList.add("mq-wrap-scroll");
+      var st = { m: m, phase: reduceMotion ? "done" : "wait", t0: Date.now() + 900, pos: 0, hover: false };
+      m._st = st; mqList.push(st);
+      function stop() { st.phase = "done"; }
+      var down = false, sx = 0, sl = 0, moved = 0;
+      m.addEventListener("mouseenter", function () { st.hover = true; });
+      m.addEventListener("mouseleave", function () { st.hover = false; });
+      m.addEventListener("wheel", stop, { passive: true });
+      m.addEventListener("touchstart", stop, { passive: true });
+      m.addEventListener("pointerdown", function (ev) { if (ev.pointerType !== "mouse" || ev.button !== 0) return; stop(); down = true; moved = 0; sx = ev.clientX; sl = m.scrollLeft; });
+      window.addEventListener("pointermove", function (ev) { if (!down) return; var dx = ev.clientX - sx; if (Math.abs(dx) > 4) { moved = 1; m.classList.add("drag"); } if (moved) m.scrollLeft = sl - dx; });
+      window.addEventListener("pointerup", function () { if (!down) return; down = false; m.classList.remove("drag"); });
+      m.addEventListener("click", function (ev) { if (moved) { ev.preventDefault(); ev.stopPropagation(); moved = 0; } }, true);
+      m.addEventListener("scroll", function () { mqEdges(m); }, { passive: true });
+      mqEdges(m);
+    });
+    if (!mqRaf && mqList.length && !reduceMotion) mqRaf = requestAnimationFrame(mqTick);
+  }
+  function mqTick() {
+    mqRaf = 0;
+    if (dlg.hidden) return;
+    var active = false;
+    mqList.forEach(function (st) {
+      var m = st.m; if (!m.isConnected || st.phase === "done") return;
+      active = true;
+      var max = m.scrollWidth - m.clientWidth;
+      if (st.phase === "wait") { if (Date.now() >= st.t0) { st.phase = "fwd"; st.pos = m.scrollLeft; } return; }
+      if (st.hover || !lb.hidden) return;
+      if (st.phase === "fwd") {
+        var sp = Math.min(1.2, Math.max(0.45, max / 720));
+        st.pos += sp; m.scrollLeft = st.pos;
+        if (st.pos >= max - 1) { st.phase = "hold"; st.t0 = Date.now() + 1100; }
+      } else if (st.phase === "hold") {
+        if (Date.now() >= st.t0) { st.phase = "done"; try { m.scrollTo({ left: 0, behavior: "smooth" }); } catch (e) { m.scrollLeft = 0; } }
+      }
+    });
+    if (active) mqRaf = requestAnimationFrame(mqTick);
+  }
+  document.addEventListener("click", function (e) {
+    var nb = e.target.closest("[data-mqnav]"); if (!nb) return;
+    var m = nb.parentNode.querySelector(".mq"); if (!m) return;
+    if (m._st) m._st.phase = "done";
+    var step = Math.max(200, m.clientWidth * 0.8);
+    m.scrollBy({ left: (+nb.getAttribute("data-mqnav")) * step, behavior: "smooth" });
+  });
   function detailHTML(e) {
     var h = '<div class="job-head"><div><h3 id="dlgTitle">' + esc(L(e.title)) + '</h3><p class="org">' + esc(L(e.org)) + '</p></div><p class="period">' + esc(L(e.period)) + "</p></div>";
     if (e.lead) h += '<p class="lead">' + esc(L(e.lead)) + "</p>";
@@ -725,7 +792,7 @@ details > div { padding: 0 0 1rem; color: var(--muted); max-width: 38rem; }
     var c = curDetail; if (!c) return;
     if (c.type === "exp") { var e = EXP[c.id]; $("#dlgLabel").textContent = L(e.label); $("#dlgBody").innerHTML = detailHTML(e); }
     else if (c.type === "proj") { var p = PROJ[c.id]; $("#dlgLabel").textContent = L(projLabel(p)); $("#dlgBody").innerHTML = projectHTML(p); }
-    applyLinks();
+    applyLinks(); requestAnimationFrame(initMqs);
   }
   function openDetail(type, id) {
     curDetail = { type: type, id: id }; dlgLast = document.activeElement; fillDetail();
@@ -819,7 +886,7 @@ details > div { padding: 0 0 1rem; color: var(--muted); max-width: 38rem; }
   function showItem() {
     var it = items[idx]; if (!it) return;
     lbImg.src = it.src; lbImg.alt = L(it.title);
-    $("#lbCount").textContent = (idx + 1) + " " + L(UI.of) + " " + items.length;
+    $("#lbCount").textContent = items.length < 2 ? "" : (it.pg ? L(UI.page) + " " : "") + (idx + 1) + " " + L(UI.of) + " " + items.length;
     $("#lbTitle").textContent = L(it.title);
     $("#lbSub").textContent = L(it.sub) || ""; $("#lbSub").hidden = !L(it.sub);
     $("#lbText").textContent = L(it.text) || ""; $("#lbText").hidden = !L(it.text);
@@ -853,7 +920,11 @@ details > div { padding: 0 0 1rem; color: var(--muted); max-width: 38rem; }
   var tx = null;
   lb.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener("touchend", function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); });
-  function mediaItem(id) { var m = MEDIA[id]; return { src: img(id), title: m.title, sub: m.sub, photo: !!m.photo }; }
+  function mediaItem(id) { var m = MEDIA[id]; return { src: img(id), title: m.title, sub: m.sub, text: m.text, photo: !!m.photo }; }
+  function certItems(c) {
+    var pgs = (c.pages && c.pages.length > 1) ? c.pages : [c.id];
+    return pgs.map(function (pid) { var it = mediaItem(c.id); it.src = img(pid); if (pgs.length > 1) it.pg = true; return it; });
+  }
 
   /* ---------- actions ---------- */
   document.addEventListener("click", function (e) {
@@ -861,7 +932,7 @@ details > div { padding: 0 0 1rem; color: var(--muted); max-width: 38rem; }
     var a = e.target.closest("[data-act]");
     if (a) {
       var act = a.getAttribute("data-act"), i = +(a.getAttribute("data-i") || 0);
-      if (act === "cert") openViewer(filteredCerts().map(function (c) { return mediaItem(c.id); }), i);
+      if (act === "cert") openViewer(certItems(filteredCerts()[i]), 0);
       else if (act === "feat") openViewer(D.features.map(function (f) { return { src: img(f.img), title: f.t, sub: T("CodeVisualize", "CodeVisualize"), text: f.d }; }), i);
       else if (act === "detail") openDetail("exp", a.getAttribute("data-e"));
       else if (act === "shot") { var sp = PROJ[a.getAttribute("data-id")]; openViewer(sp.shots.map(function (s) { return { src: img(s.img), title: { en: sp.name + " · " + L2(s.caption, "en"), id: sp.name + " · " + L2(s.caption, "id") }, sub: sp.kind, text: sp.desc, links: sp.links }; }), i); }
@@ -933,5 +1004,4 @@ details > div { padding: 0 0 1rem; color: var(--muted); max-width: 38rem; }
   }
 })();
 </script>
-
 </body></html>

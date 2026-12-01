@@ -23,8 +23,8 @@
    "id": "Lihat pengalaman saya"
   },
   "cta2": {
-   "en": "Browse the evidence",
-   "id": "Lihat bukti dan sertifikat"
+   "en": "Browse the Certificates",
+   "id": "Lihat sertifikat"
   },
   "stats": [
    {
@@ -280,8 +280,8 @@
     "id": "Pengalaman"
    },
    "evidence": {
-    "en": "Evidence",
-    "id": "Bukti"
+    "en": "Certificate",
+    "id": "Sertifikat"
    },
    "detail": {
     "en": "See details",
@@ -332,8 +332,8 @@
   },
   "evidence": {
    "eyebrow": {
-    "en": "Evidence",
-    "id": "Bukti"
+    "en": "Certificates",
+    "id": "Sertifikat"
    },
    "title": {
     "en": "Certificates and attachments",
@@ -644,10 +644,6 @@
      "cert": "c-asprak-sbd"
     }
    ],
-   "note": {
-    "en": "**Link to QA:** grading work against set criteria and explaining what is wrong are the same habits I use when I test software against a specification.",
-    "id": "**Kaitan dengan QA:** menilai pekerjaan berdasarkan kriteria dan menjelaskan letak kesalahannya adalah kebiasaan yang sama dengan saat saya menguji perangkat lunak terhadap spesifikasi."
-   },
    "evidence": [
     "c-asprak-algo",
     "c-asprak-sd",
@@ -1173,28 +1169,19 @@
     "id": "Aplikasi belajar mobile"
    },
    "desc": {
-    "en": "Full-stack learning app that manages content, users and learning progress.",
-    "id": "Aplikasi belajar full-stack yang mengelola konten, pengguna, dan progres belajar."
-   },
-   "points": [
-    {
-     "en": "Built the JavaScript front end of the mobile app.",
-     "id": "Membangun front end aplikasi mobile dengan JavaScript."
+    "en": "Mobile learning app with structured materials, practice quizzes, task tracking and student progress charts.",
+    "id": "Aplikasi belajar mobile berisi materi terstruktur, latihan soal, pelacakan tugas selesai, dan grafik progres belajar siswa."
     },
-    {
-     "en": "Built the RESTful API in PHP CodeIgniter for content, users and learning progress.",
-     "id": "Membangun RESTful API dengan PHP CodeIgniter untuk konten, pengguna, dan progres belajar."
-    },
-    {
-     "en": "Grew my skill in server-client integration for mobile platforms.",
-     "id": "Mengembangkan keahlian integrasi server-client untuk platform mobile."
-    }
-   ],
-   "stack": [
-    "JavaScript",
-    "PHP",
-    "CodeIgniter"
-   ],
+    "points": [
+    { "en": "Built the RESTful API in PHP CodeIgniter for learning content, user authentication, quiz scores and learning progress.",
+        "id": "Membangun RESTful API dengan PHP CodeIgniter untuk materi, autentikasi pengguna, skor kuis, dan progres belajar." },
+    { "en": "Stored and managed the data in MySQL, with an admin side for managing content.",
+        "id": "Menyimpan dan mengelola data di MySQL, dengan sisi admin untuk mengelola konten." },
+    { "en": "Built the JavaScript front end of the mobile app and connected it to the database through the API.",
+        "id": "Mengembangkan front end mobile dengan JavaScript dan menghubungkannya ke database melalui API." }
+    ],
+    "stack": ["JavaScript", "PHP", "CodeIgniter", "MySQL", "REST API"
+],
    "links": [
     {
      "l": {
@@ -1261,23 +1248,17 @@
     "id": "Website tiket pesawat · 2023"
    },
    "desc": {
-    "en": "End-to-end booking: login, schedule search, payment, booking history and digital ticket.",
-    "id": "Pemesanan end-to-end: login, pencarian jadwal, pembayaran, riwayat pemesanan, dan tiket digital."
-   },
-   "points": [
-    {
-     "en": "Designed the relational database for schedules, routes, passengers, transactions and tickets.",
-     "id": "Merancang database relasional untuk jadwal, rute, penumpang, transaksi, dan tiket."
+    "en": "End-to-end flight booking: login, schedule search, payment, booking history and digital ticket.",
+    "id": "Pemesanan tiket pesawat dari awal sampai akhir: login, pencarian jadwal, pembayaran, riwayat pemesanan, dan tiket digital."
     },
-    {
-     "en": "Wrote all SQL queries by hand to manage the data.",
-     "id": "Menulis seluruh query SQL secara manual untuk pengelolaan data."
-    },
-    {
-     "en": "Built the whole back-end flow, from login to digital ticket, in native PHP.",
-     "id": "Membangun seluruh alur backend dari login hingga tiket digital dengan PHP native."
-    }
-   ],
+    "points": [
+    { "en": "Designed a normalized relational database for schedules, routes, passengers, transactions and tickets (a database course project).",
+        "id": "Merancang database relasional ternormalisasi untuk jadwal, rute, penumpang, transaksi, dan tiket (proyek mata kuliah basis data)." },
+    { "en": "Wrote all SQL queries by hand to manage the data.",
+        "id": "Menulis seluruh query SQL secara manual untuk mengelola data." },
+    { "en": "Built the whole back-end flow, from login to digital ticket, in native PHP.",
+        "id": "Membangun seluruh alur backend dari login sampai tiket digital dengan PHP native." }
+    ],
    "stack": [
     "PHP",
     "MySQL",
@@ -1294,21 +1275,21 @@
    ],
    "shots": [
     {
-     "img": "go-2",
+     "img": "go-1",
      "caption": {
       "en": "Flight schedule",
       "id": "Jadwal penerbangan"
      }
     },
     {
-     "img": "go-3",
+     "img": "go-2",
      "caption": {
       "en": "Booking history",
       "id": "Riwayat pemesanan"
      }
     },
     {
-     "img": "go-1",
+     "img": "go-3",
      "caption": {
       "en": "Login",
       "id": "Login"
@@ -1341,32 +1322,21 @@
     "id": "Website informasi perpustakaan · 2023"
    },
    "desc": {
-    "en": "Shows which libraries in Bandung hold a book, digital or physical, with search and reviews.",
-    "id": "Menampilkan perpustakaan di Bandung yang memiliki sebuah buku, digital maupun fisik, dengan pencarian dan ulasan."
-   },
-   "points": [
-    {
-     "en": "Designed the database and built the API.",
-     "id": "Merancang database dan membangun API."
+    "en": "Shows the availability of physical and digital books across libraries in Bandung, with search, user login and book reviews.",
+    "id": "Menampilkan ketersediaan buku fisik dan digital di berbagai perpustakaan di Bandung, dengan pencarian, login pengguna, dan ulasan buku."
     },
-    {
-     "en": "Implemented the business logic of book search and reviews.",
-     "id": "Mengimplementasikan logika bisnis pencarian dan ulasan buku."
-    },
-    {
-     "en": "Integrated Myth:Auth for user login.",
-     "id": "Mengintegrasikan Myth:Auth untuk login pengguna."
-    },
-    {
-     "en": "Made sure all server-side functions run reliably.",
-     "id": "Memastikan seluruh fungsi di sisi server berjalan baik."
-    }
-   ],
-   "stack": [
-    "CodeIgniter 4",
-    "Myth:Auth",
-    "MySQL"
-   ],
+    "points": [
+    { "en": "Designed the relational database and built the RESTful API for book and library data.",
+        "id": "Merancang database relasional dan membangun RESTful API untuk data buku dan perpustakaan." },
+    { "en": "Implemented the server-side logic for book search and reviews.",
+        "id": "Mengimplementasikan logika sisi server untuk pencarian buku dan pengelolaan ulasan." },
+    { "en": "Integrated Myth:Auth for user login and access.",
+        "id": "Mengintegrasikan Myth:Auth untuk login dan akses pengguna." },
+    { "en": "Made sure the server-side functions work as required.",
+        "id": "Memastikan fungsi sisi server berjalan sesuai kebutuhan." }
+    ],
+    "stack": ["PHP", "CodeIgniter 4", "MySQL", "Myth:Auth"
+],
    "links": [
     {
      "l": {
@@ -1419,27 +1389,21 @@
     "id": "Website pelatihan teknologi · Kemakom 2024"
    },
    "desc": {
-    "en": "Registration from form to payment validation. Admins accept or reject each registrant based on the transfer proof.",
-    "id": "Pendaftaran dari formulir hingga validasi pembayaran. Admin menerima atau menolak pendaftar berdasarkan bukti transfer."
-   },
-   "points": [
-    {
-     "en": "Owned the whole back end: the registrant data flow from form to payment validation.",
-     "id": "Memegang seluruh backend: alur data pendaftar dari formulir hingga validasi pembayaran."
+    "en": "Training information and registration with a multi-step form and payment verification by admins.",
+    "id": "Sistem informasi dan pendaftaran pelatihan dengan formulir bertahap dan verifikasi bukti pembayaran oleh admin."
     },
-    {
-     "en": "Admins accept or reject each registrant from the transfer proof in the admin panel.",
-     "id": "Admin menerima atau menolak pendaftar berdasarkan bukti transfer di panel admin."
-    },
-    {
-     "en": "Built a responsive HTML/CSS base for the front end.",
-     "id": "Membuat dasar front end HTML/CSS yang responsif."
-    }
-   ],
-   "stack": [
-    "PHP",
-    "HTML/CSS"
-   ],
+    "points": [
+    { "en": "Built the back end that manages registrant data, from the multi-step form to database storage.",
+        "id": "Membangun backend yang mengelola data pendaftar, dari formulir bertahap sampai tersimpan di database." },
+    { "en": "Built an admin dashboard to review transfer proofs (accept, hold or delete) so participant status stays accurate.",
+        "id": "Mengembangkan dashboard admin untuk memeriksa bukti transfer (acc, tunda, atau hapus) agar status peserta akurat." },
+    { "en": "Structured a responsive HTML/CSS front end for different devices.",
+        "id": "Menyusun front end HTML/CSS yang responsif untuk berbagai perangkat." },
+    { "en": "Deployed the site on cPanel.",
+        "id": "Men-deploy website di cPanel." }
+    ],
+    "stack": ["PHP", "MySQL", "HTML", "CSS", "cPanel"
+],
    "links": [
     {
      "l": {
@@ -1470,13 +1434,6 @@
       "en": "Registration form",
       "id": "Formulir pendaftaran"
      }
-    },
-    {
-     "img": "pl-4",
-     "caption": {
-      "en": "Mobile home",
-      "id": "Beranda di ponsel"
-     }
     }
    ]
   },
@@ -1486,33 +1443,23 @@
     "web",
     "kemakom"
    ],
-   "name": "Ilkom Challenge 2024",
-   "kind": {
-    "en": "Competition site · Kemakom 2024",
-    "id": "Website kompetisi · Kemakom 2024"
-   },
-   "desc": {
-    "en": "Tiered registration for teams and members, with payment, transfer-proof upload and an admin view.",
-    "id": "Pendaftaran berjenjang untuk tim dan anggota, dengan pembayaran, unggah bukti transfer, dan tampilan admin."
-   },
-   "points": [
-    {
-     "en": "Owned the back end: participant registration, and storage of team and member data.",
-     "id": "Memegang backend: registrasi peserta serta penyimpanan data tim dan anggota."
+   "name": "Ilkom Challenge E-Sport 2024",
+    "kind": { "en": "Esports competition site · Kemakom 2024", "id": "Website kompetisi e-sport · Kemakom 2024" },
+    "desc": {
+    "en": "Esports competition site with tiered registration (team, then members), file upload and admin verification.",
+    "id": "Website kompetisi e-sport dengan pendaftaran berjenjang (tim lalu anggota), unggah berkas, dan verifikasi admin."
     },
-    {
-     "en": "Integrated payment and transfer-proof upload.",
-     "id": "Mengintegrasikan pembayaran dan unggah bukti transfer."
-    },
-    {
-     "en": "Built the HTML/CSS base of an informative design that works for both users and administrators.",
-     "id": "Membangun dasar HTML/CSS dengan desain informatif yang efisien untuk pengguna dan administrator."
-    }
-   ],
-   "stack": [
-    "PHP",
-    "HTML/CSS"
-   ],
+    "points": [
+    { "en": "Built the back-end logic for tiered registration, linking each team to its member list.",
+        "id": "Membangun logika backend registrasi berjenjang yang menghubungkan data tim dengan daftar anggotanya." },
+    { "en": "Integrated payment and transfer-proof upload, plus an admin dashboard to track team status (pending or accepted).",
+        "id": "Mengintegrasikan pembayaran dan unggah bukti transfer, serta dashboard admin untuk memantau status tim (pending atau diterima)." },
+    { "en": "Built informative HTML/CSS views for participants and organizers.",
+        "id": "Membangun tampilan HTML/CSS yang informatif untuk peserta dan panitia." },
+    { "en": "Deployed the site on cPanel.",
+        "id": "Men-deploy website di cPanel." }
+    ],
+    "stack": ["PHP", "MySQL", "HTML", "CSS", "cPanel"],
    "links": [
     {
      "l": {
@@ -1543,13 +1490,6 @@
       "en": "Registration form",
       "id": "Formulir pendaftaran"
      }
-    },
-    {
-     "img": "ic-4",
-     "caption": {
-      "en": "Mobile home",
-      "id": "Beranda di ponsel"
-     }
     }
    ]
   },
@@ -1565,26 +1505,21 @@
     "id": "Website acara wisuda · Kemakom 2024"
    },
    "desc": {
-    "en": "Participant data management and an admin module to monitor feedback and suggestions from graduates.",
-    "id": "Pengelolaan data partisipan dan modul admin untuk memantau saran dan feedback dari para wisudawan."
-   },
-   "points": [
-    {
-     "en": "Built and managed the back end of the information and participation site.",
-     "id": "Membangun dan mengelola backend website informasi dan partisipasi."
+    "en": "Information and participation site for the graduation event, with an admin module to monitor graduates' feedback and suggestions.",
+    "id": "Website informasi dan partisipasi acara wisuda, dengan modul admin untuk memantau saran dan masukan wisudawan."
     },
-    {
-     "en": "Owned the participant data management system.",
-     "id": "Memegang sistem pengelolaan data partisipan."
-    },
-    {
-     "en": "Built an admin module to monitor and manage graduates' feedback and suggestions, with data kept safe and quick to access.",
-     "id": "Membangun modul admin untuk memantau dan mengelola saran dan feedback wisudawan, dengan data yang aman dan mudah diakses."
-    }
-   ],
-   "stack": [
-    "PHP"
-   ],
+    "points": [
+    { "en": "Built and managed the back end of the website.",
+        "id": "Membangun dan mengelola backend website." },
+    { "en": "Managed participant data.",
+        "id": "Mengelola data partisipan." },
+    { "en": "Built an admin module to monitor and manage feedback and suggestions, with data kept safe and easy to access.",
+        "id": "Membangun modul admin untuk memantau dan mengelola saran dan masukan, dengan data yang aman dan mudah diakses." },
+    { "en": "Deployed the site on cPanel.",
+        "id": "Men-deploy website di cPanel." }
+    ],
+    "stack": ["PHP", "cPanel"
+    ],
    "links": [],
    "shots": [
     {
@@ -1622,23 +1557,15 @@
     "id": "Pesan apresiasi · BEM Kemakom 2024"
    },
    "desc": {
-    "en": "A platform where the BEM head sends personal messages to members. Each member can open only their own message.",
-    "id": "Platform tempat Ketua BEM mengirim pesan personal kepada anggota. Setiap anggota hanya dapat membuka pesan miliknya."
-   },
-   "points": [
-    {
-     "en": "Designed the database.",
-     "id": "Merancang database."
+    "en": "A platform where the board sends personal appreciation messages to each member. Each member can open only their own message.",
+    "id": "Platform tempat pengurus mengirim pesan apresiasi personal ke setiap anggota. Setiap anggota hanya bisa membuka pesan miliknya."
     },
-    {
-     "en": "Built the admin module to send, add and manage messages.",
-     "id": "Membangun modul admin untuk mengirim, menambah, dan mengelola pesan."
-    },
-    {
-     "en": "Implemented recipient-based access, so each member opens only their own message.",
-     "id": "Mengimplementasikan akses berbasis penerima, sehingga setiap anggota hanya membuka pesan miliknya."
-    }
-   ],
+    "points": [
+    { "en": "Designed the database and built an admin module to create, update and manage messages.",
+        "id": "Merancang database dan membangun modul admin untuk membuat, memperbarui, dan mengelola pesan." },
+    { "en": "Implemented recipient-based access control, so each message opens only for its owner.",
+        "id": "Menerapkan kontrol akses berbasis penerima, sehingga pesan hanya terbuka untuk pemiliknya." }
+    ],
    "stack": [
     "PHP",
     "MySQL"
@@ -1673,13 +1600,6 @@
       "en": "Sending a message (admin)",
       "id": "Mengirim pesan (admin)"
      }
-    },
-    {
-     "img": "up-4",
-     "caption": {
-      "en": "Mobile view",
-      "id": "Tampilan ponsel"
-     }
     }
    ]
   },
@@ -1690,31 +1610,21 @@
     "kemakom"
    ],
    "name": "DUDU reply feature",
-   "kind": {
-    "en": "Kemakom website · 2024",
-    "id": "Website Kemakom · 2024"
-   },
-   "desc": {
-    "en": "A reply feature for the message-sending page of the Kemakom website.",
-    "id": "Fitur balasan untuk halaman pengiriman pesan di website Kemakom."
-   },
-   "points": [
-    {
-     "en": "As technology staff of BEM Kemakom, I designed the back end that stores reply data.",
-     "id": "Sebagai staf teknologi BEM Kemakom, saya merancang backend untuk menyimpan data balasan."
+    "kind": { "en": "Anonymous message site · Kemakom 2024", "id": "Website pesan anonim · Kemakom 2024" },
+    "desc": {
+    "en": "A reply feature added to the anonymous message page of the existing Kemakom website (CodeIgniter 4).",
+    "id": "Fitur balasan yang ditambahkan ke halaman pesan anonim pada website Kemakom yang sudah ada (CodeIgniter 4)."
     },
-    {
-     "en": "Built the front end to send and read replies.",
-     "id": "Membangun front end untuk mengirim dan membaca balasan."
-    },
-    {
-     "en": "Made sending and delivery of messages efficient.",
-     "id": "Memastikan pengiriman pesan berjalan efisien."
-    }
-   ],
-   "stack": [
-    "Full-stack"
-   ],
+    "points": [
+    { "en": "As technology staff of BEM Kemakom, added the reply feature to the existing site: designed the back-end data structure (MySQL) to store and show replies.",
+        "id": "Sebagai staf teknologi BEM Kemakom, menambahkan fitur balasan ke website yang sudah ada: merancang struktur data backend (MySQL) untuk menyimpan dan menampilkan balasan." },
+    { "en": "Built the front end to send and read replies.",
+        "id": "Membangun front end untuk mengirim dan membaca balasan." },
+    { "en": "Managed the deployment of the feature on cPanel.",
+        "id": "Mengelola deployment fitur di cPanel." }
+    ],
+    "stack": ["PHP", "CodeIgniter 4", "MySQL", "cPanel"
+    ],
    "links": [],
    "shots": [
     {
@@ -1772,271 +1682,379 @@
   }
  ],
  "certificates": [
-  {
-   "id": "c-magenta",
-   "cat": "industry",
-   "title": {
-    "en": "Magenta internship, Developer",
-    "id": "Magang MAGENTA, Developer"
-   },
-   "sub": {
-    "en": "PT Telkom Indonesia (Persero) Tbk · 4 Aug 2025 – 30 Jan 2026 · Grade A (Very Satisfactory)",
-    "id": "PT Telkom Indonesia (Persero) Tbk · 4 Agu 2025 – 30 Jan 2026 · Nilai A (Sangat Memuaskan)"
-   }
+ {
+  "id": "c-magenta",
+  "cat": "industry",
+  "title": {
+   "en": "Magenta internship, Developer",
+   "id": "Magang MAGENTA, Developer"
   },
-  {
-   "id": "c-tcu-ai",
-   "cat": "industry",
-   "title": {
-    "en": "AI Mentoring Class (DCI 2025)",
-    "id": "AI Mentoring Class (DCI 2025)"
-   },
-   "sub": {
-    "en": "Telkom Corporate University · 12 Jan 2026",
-    "id": "Telkom Corporate University · 12 Jan 2026"
-   }
+  "sub": {
+   "en": "PT Telkom Indonesia (Persero) Tbk · 4 Aug 2025 – 30 Jan 2026 · Grade A (Very Satisfactory)",
+   "id": "PT Telkom Indonesia (Persero) Tbk · 4 Agu 2025 – 30 Jan 2026 · Nilai A (Sangat Memuaskan)"
   },
-  {
-   "id": "c-tcu-soft",
-   "cat": "industry",
-   "title": {
-    "en": "Soft Skill Mentoring Class, Digistar Class Intern 2025",
-    "id": "Soft Skill Mentoring Class, Digistar Class Intern 2025"
-   },
-   "sub": {
-    "en": "Telkom Corporate University · 6 Oct 2025",
-    "id": "Telkom Corporate University · 6 Okt 2025"
-   }
-  },
-  {
-   "id": "c-p3k",
-   "cat": "teaching",
-   "title": {
-    "en": "Teaching Professional Strengthening Program (P3K)",
-    "id": "Program Penguatan Profesional Kependidikan (P3K)"
-   },
-   "sub": {
-    "en": "Universitas Pendidikan Indonesia · Passed",
-    "id": "Universitas Pendidikan Indonesia · Lulus"
-   }
-  },
-  {
-   "id": "c-asprak-algo",
-   "cat": "teaching",
-   "title": {
-    "en": "Practicum Assistant, Algorithms & Programming",
-    "id": "Asisten Praktikum Algoritma dan Pemrograman"
-   },
-   "sub": {
-    "en": "Universitas Pendidikan Indonesia · Odd semester 2023/2024",
-    "id": "Universitas Pendidikan Indonesia · Semester ganjil 2023/2024"
-   }
-  },
-  {
-   "id": "c-asprak-sd",
-   "cat": "teaching",
-   "title": {
-    "en": "Practicum Assistant, Data Structures",
-    "id": "Asisten Praktikum Struktur Data"
-   },
-   "sub": {
-    "en": "Universitas Pendidikan Indonesia · 2023/2024",
-    "id": "Universitas Pendidikan Indonesia · 2023/2024"
-   }
-  },
-  {
-   "id": "c-asprak-sbd",
-   "cat": "teaching",
-   "title": {
-    "en": "Practicum Assistant, Database Systems",
-    "id": "Asisten Praktikum Sistem Basis Data"
-   },
-   "sub": {
-    "en": "Universitas Pendidikan Indonesia · Odd semester 2024/2025",
-    "id": "Universitas Pendidikan Indonesia · Semester ganjil 2024/2025"
-   }
-  },
-  {
-   "id": "c-bnsp",
-   "cat": "cert",
-   "title": {
-    "en": "BNSP Junior Web Developer",
-    "id": "BNSP Pengembang Web Pratama (Junior Web Developer)"
-   },
-   "sub": {
-    "en": "Certificate of Competence · 24 Nov 2025 · valid 3 years",
-    "id": "Sertifikat Kompetensi · 24 Nov 2025 · berlaku 3 tahun"
-   }
-  },
-  {
-   "id": "c-mos",
-   "cat": "cert",
-   "title": {
-    "en": "Microsoft Office Specialist: Word 2019 Associate",
-    "id": "Microsoft Office Specialist: Word 2019 Associate"
-   },
-   "sub": {
-    "en": "Microsoft · 4 Oct 2025",
-    "id": "Microsoft · 4 Okt 2025"
-   }
-  },
-  {
-   "id": "c-cp-html",
-   "cat": "courses",
-   "title": {
-    "en": "Learn HTML Basics",
-    "id": "Belajar Dasar HTML"
-   },
-   "sub": {
-    "en": "Codepolitan · 18 Jan 2024",
-    "id": "Codepolitan · 18 Jan 2024"
-   }
-  },
-  {
-   "id": "c-cp-css",
-   "cat": "courses",
-   "title": {
-    "en": "Learn CSS Basics",
-    "id": "Belajar Dasar CSS"
-   },
-   "sub": {
-    "en": "Codepolitan · 22 Jan 2024",
-    "id": "Codepolitan · 22 Jan 2024"
-   }
-  },
-  {
-   "id": "c-cp-js",
-   "cat": "courses",
-   "title": {
-    "en": "Learn JavaScript",
-    "id": "Belajar JavaScript"
-   },
-   "sub": {
-    "en": "Codepolitan · 25 Jan 2024",
-    "id": "Codepolitan · 25 Jan 2024"
-   }
-  },
-  {
-   "id": "c-cp-oop",
-   "cat": "courses",
-   "title": {
-    "en": "Learn OOP Concepts in JavaScript",
-    "id": "Belajar Konsep OOP di JavaScript"
-   },
-   "sub": {
-    "en": "Codepolitan · 25 Jan 2024",
-    "id": "Codepolitan · 25 Jan 2024"
-   }
-  },
-  {
-   "id": "c-cp-dom",
-   "cat": "courses",
-   "title": {
-    "en": "Learn JavaScript DOM",
-    "id": "Belajar JavaScript DOM"
-   },
-   "sub": {
-    "en": "Codepolitan · 26 Oct 2026",
-    "id": "Codepolitan · 26 Okt 2026"
-   }
-  },
-  {
-   "id": "c-cp-async",
-   "cat": "courses",
-   "title": {
-    "en": "Learn Asynchronous JavaScript",
-    "id": "Belajar JavaScript Asynchronous"
-   },
-   "sub": {
-    "en": "Codepolitan · 26 Oct 2026",
-    "id": "Codepolitan · 26 Okt 2026"
-   }
-  },
-  {
-   "id": "c-cp-ajax",
-   "cat": "courses",
-   "title": {
-    "en": "Learn AJAX & Web API",
-    "id": "Belajar AJAX dan Web API"
-   },
-   "sub": {
-    "en": "Codepolitan · 26 Oct 2026",
-    "id": "Codepolitan · 26 Okt 2026"
-   }
-  },
-  {
-   "id": "c-cp-mongo",
-   "cat": "courses",
-   "title": {
-    "en": "Learn MongoDB",
-    "id": "Belajar MongoDB"
-   },
-   "sub": {
-    "en": "Codepolitan · 27 Jan 2024",
-    "id": "Codepolitan · 27 Jan 2024"
-   }
-  },
-  {
-   "id": "c-cp-react",
-   "cat": "courses",
-   "title": {
-    "en": "Learn ReactJS",
-    "id": "Belajar ReactJS"
-   },
-   "sub": {
-    "en": "Codepolitan · 22 Nov 2025",
-    "id": "Codepolitan · 22 Nov 2025"
-   }
-  },
-  {
-   "id": "c-org-bem",
-   "cat": "org",
-   "title": {
-    "en": "BEM Kemakom UPI board certificate",
-    "id": "Sertifikat Kepengurusan BEM Kemakom UPI"
-   },
-   "sub": {
-    "en": "Staff, Technology Bureau · cabinet 2024–2025",
-    "id": "Staf Biro Teknologi · kabinet 2024–2025"
-   }
-  },
-  {
-   "id": "c-org-dpm",
-   "cat": "org",
-   "title": {
-    "en": "DPM Kemakom: Supervision Commission member",
-    "id": "DPM Kemakom: Anggota Komisi Pengawasan"
-   },
-   "sub": {
-    "en": "Term 2023/2024",
-    "id": "Periode 2023/2024"
-   }
-  },
-  {
-   "id": "c-org-p2m",
-   "cat": "org",
-   "title": {
-    "en": "P2M 2025: Coordinator, Concept Sub-division",
-    "id": "P2M 2025: Koordinator Sub Divisi Konseptor"
-   },
-   "sub": {
-    "en": "BEM KEMA FPMIPA UPI · 16–22 Jan 2025",
-    "id": "BEM KEMA FPMIPA UPI · 16–22 Jan 2025"
-   }
-  },
-  {
-   "id": "c-org-gdsc",
-   "cat": "org",
-   "title": {
-    "en": "Google Developer Student Clubs UPI, active member",
-    "id": "Google Developer Student Clubs UPI, anggota aktif"
-   },
-   "sub": {
-    "en": "2022–2023",
-    "id": "2022–2023"
-   }
+  "pages": [
+   "c-magenta",
+   "c-magenta-2"
+  ],
+  "text": {
+   "en": "Six-month internship at Telkom. The certificate says Developer because that was the position Telkom opened. The work I actually did was QA and technical writing: writing test scenarios, documenting bugs, and writing technical documentation. The second page lists the grades: seven components, all A, averaging 91.1.",
+   "id": "Magang enam bulan di Telkom. Di sertifikat tertulis Developer karena itu posisi yang dibuka Telkom. Pekerjaan yang saya jalankan adalah QA dan technical writer: menyusun skenario uji, mendokumentasikan bug, dan menulis dokumentasi teknis. Lembar kedua memuat rincian nilai: tujuh komponen, semuanya A, rata-rata 91,1."
   }
- ],
+ },
+ {
+  "id": "c-tcu-ai",
+  "cat": "industry",
+  "title": {
+   "en": "AI Mentoring Class (DCI 2025)",
+   "id": "AI Mentoring Class (DCI 2025)"
+  },
+  "sub": {
+   "en": "Telkom Corporate University · 12 Jan 2026",
+   "id": "Telkom Corporate University · 12 Jan 2026"
+  },
+  "text": {
+   "en": "AI mentoring class from Telkom Corporate University. Topics were an introduction to AI and machine learning, data preprocessing with Pandas, and simple models (Linear Regression, Decision Tree, K-Nearest Neighbors) practiced in Google Colab. At the end I built a market sentiment analysis project and pitched it in a pitching competition.",
+   "id": "Kelas mentoring AI dari Telkom Corporate University. Materinya pengantar AI dan machine learning, preprocessing data dengan Pandas, serta model sederhana (Linear Regression, Decision Tree, K-Nearest Neighbors) yang dipraktikkan di Google Colab. Di akhir kelas saya membuat proyek analisis sentimen pasar dan mempresentasikannya dalam pitching competition."
+  }
+ },
+ {
+  "id": "c-tcu-soft",
+  "cat": "industry",
+  "title": {
+   "en": "Soft Skill Mentoring Class, Digistar Class Intern 2025",
+   "id": "Soft Skill Mentoring Class, Digistar Class Intern 2025"
+  },
+  "sub": {
+   "en": "Telkom Corporate University · 6 Oct 2025",
+   "id": "Telkom Corporate University · 6 Okt 2025"
+  },
+  "text": {
+   "en": "Soft skills training: design thinking and growth mindset (with a case study and a personal canvas), professional communication at work (with a content-creation task), self-grooming, and career planning and preparation (writing a career plan).",
+   "id": "Pelatihan soft skill: design thinking dan growth mindset (dengan studi kasus dan personal canvas), komunikasi profesional di lingkungan kerja (dengan tugas membuat konten), self-grooming, serta perencanaan dan persiapan karier (menyusun rencana karier)."
+  }
+ },
+ {
+  "id": "c-p3k",
+  "cat": "teaching",
+  "title": {
+   "en": "Teaching Professional Strengthening Program (P3K)",
+   "id": "Program Penguatan Profesional Kependidikan (P3K)"
+  },
+  "sub": {
+   "en": "Universitas Pendidikan Indonesia · Passed",
+   "id": "Universitas Pendidikan Indonesia · Lulus"
+  },
+  "text": {
+   "en": "UPI teacher professional strengthening program, done as a teaching internship as a Software Engineering (RPL) teacher at a vocational high school. I guided two classes, wrote student worksheets (LKPD) and grading rubrics, and taught Git and project management. Passed.",
+   "id": "Program penguatan profesi kependidikan UPI berupa magang mengajar sebagai guru Rekayasa Perangkat Lunak (RPL) di SMK. Saya membimbing dua kelas, menyusun LKPD dan rubrik penilaian, serta mengajarkan Git dan pengelolaan proyek. Dinyatakan lulus."
+  }
+ },
+ {
+  "id": "c-asprak-algo",
+  "cat": "teaching",
+  "title": {
+   "en": "Practicum Assistant, Algorithms & Programming",
+   "id": "Asisten Praktikum Algoritma dan Pemrograman"
+  },
+  "sub": {
+   "en": "Universitas Pendidikan Indonesia · Odd semester 2023/2024",
+   "id": "Universitas Pendidikan Indonesia · Semester ganjil 2023/2024"
+  },
+  "text": {
+   "en": "Practicum assistant for Algorithms and Programming (programming basics and algorithmic logic), for two classes. I wrote seven practicum modules and quizzes (two sets, one per class), prepared questions with answer keys and expected results, graded students' code every week and helped them debug, set up the lab (projector, PCs, HackerRank, network), and recorded attendance and grades.",
+   "id": "Asisten praktikum Algoritma dan Pemrograman (dasar pemrograman dan logika algoritma) untuk dua kelas. Saya menyusun tujuh modul praktikum dan kuis (dua paket, satu per kelas), menyiapkan soal beserta kunci jawaban dan expected result, menilai kode tugas mahasiswa setiap minggu sambil membantu debug, menyiapkan laboratorium (proyektor, PC, HackerRank, jaringan), dan mencatat kehadiran serta nilai."
+  }
+ },
+ {
+  "id": "c-asprak-sd",
+  "cat": "teaching",
+  "title": {
+   "en": "Practicum Assistant, Data Structures",
+   "id": "Asisten Praktikum Struktur Data"
+  },
+  "sub": {
+   "en": "Universitas Pendidikan Indonesia · 2023/2024",
+   "id": "Universitas Pendidikan Indonesia · 2023/2024"
+  },
+  "text": {
+   "en": "Practicum assistant for Data Structures, for two classes. I wrote eight practicum modules, including exam-practice exercises (two sets, one per class), tested the questions and prepared answer keys and expected results, graded students' code every week and helped them debug, set up the lab, and recorded attendance and grades.",
+   "id": "Asisten praktikum Struktur Data untuk dua kelas. Saya menyusun delapan modul praktikum, termasuk latihan menjelang UAS (dua paket, satu per kelas), menguji soal dan menyiapkan kunci jawaban serta expected result, menilai kode tugas mahasiswa setiap minggu sambil membantu debug, menyiapkan laboratorium, dan mencatat kehadiran serta nilai."
+  }
+ },
+ {
+  "id": "c-asprak-sbd",
+  "cat": "teaching",
+  "title": {
+   "en": "Practicum Assistant, Database Systems",
+   "id": "Asisten Praktikum Sistem Basis Data"
+  },
+  "sub": {
+   "en": "Universitas Pendidikan Indonesia · Odd semester 2024/2025",
+   "id": "Universitas Pendidikan Indonesia · Semester ganjil 2024/2025"
+  },
+  "text": {
+   "en": "Practicum assistant for Database Systems (SQL and database design), for two classes. I wrote eight practicum modules with final-exam guides (two sets, one per class), tested the questions and prepared answer keys, graded students' work every week and helped them debug queries, set up the lab, and recorded attendance and grades.",
+   "id": "Asisten praktikum Sistem Basis Data (SQL dan perancangan database) untuk dua kelas. Saya menyusun delapan modul praktikum beserta petunjuk UAS (dua paket, satu per kelas), menguji soal dan menyiapkan kunci jawaban, menilai tugas mahasiswa setiap minggu sambil membantu debug query, menyiapkan laboratorium, dan mencatat kehadiran serta nilai."
+  }
+ },
+ {
+  "id": "c-bnsp",
+  "cat": "cert",
+  "title": {
+   "en": "BNSP Junior Web Developer",
+   "id": "BNSP Pengembang Web Pratama (Junior Web Developer)"
+  },
+  "sub": {
+   "en": "Certificate of Competence · 24 Nov 2025 · valid 3 years",
+   "id": "Sertifikat Kompetensi · 24 Nov 2025 · berlaku 3 tahun"
+  },
+  "text": {
+   "en": "National competency certification as Junior Web Developer, issued by BNSP (the National Professional Certification Agency). Declared competent; valid until November 2028.",
+   "id": "Sertifikasi kompetensi nasional sebagai Pengembang Web Pratama (Junior Web Developer) dari BNSP. Dinyatakan kompeten, berlaku sampai November 2028."
+  }
+ },
+ {
+  "id": "c-mos",
+  "cat": "cert",
+  "title": {
+   "en": "Microsoft Office Specialist: Word 2019 Associate",
+   "id": "Microsoft Office Specialist: Word 2019 Associate"
+  },
+  "sub": {
+   "en": "Microsoft · 4 Oct 2025",
+   "id": "Microsoft · 4 Okt 2025"
+  },
+  "text": {
+   "en": "International Microsoft certification for Word at Associate level. It covers managing documents, formatting text and paragraphs, tables and lists, references such as tables of contents, and graphic elements.",
+   "id": "Sertifikasi internasional Microsoft untuk Word tingkat Associate. Mencakup pengelolaan dokumen, pemformatan teks dan paragraf, tabel dan daftar, referensi seperti daftar isi, serta elemen grafis."
+  }
+ },
+{
+  "id": "c-ptesol",
+  "cat": "cert",
+  "title": {
+    "en": "PTESOL English Proficiency Test",
+    "id": "PTESOL (Tes Kemahiran Bahasa Inggris)"
+  },
+  "sub": {
+    "en": "UPI Language Center · 7 Aug 2025 · Score 490 · valid until 7 Aug 2027",
+    "id": "UPT Bahasa UPI · 7 Agu 2025 · Skor 490 · berlaku sampai 7 Agu 2027"
+  },
+  "text": {
+    "en": "English proficiency test administered by the Language Center of Universitas Pendidikan Indonesia, covering listening comprehension, structure and written expression, and reading comprehension. Scores: Listening 51, Structure 43, Reading 53; total 490.",
+    "id": "Tes kemahiran bahasa Inggris dari Language Center Universitas Pendidikan Indonesia, mencakup listening comprehension, structure and written expression, dan reading comprehension. Skor: Listening 51, Structure 43, Reading 53; total 490."
+  }
+},
+ {
+  "id": "c-cp-html",
+  "cat": "courses",
+  "title": {
+   "en": "Learn HTML Basics",
+   "id": "Belajar Dasar HTML"
+  },
+  "sub": {
+   "en": "Codepolitan · 18 Jan 2024",
+   "id": "Codepolitan · 18 Jan 2024"
+  },
+  "text": {
+   "en": "Course on the basics of HTML for building the structure of a web page.",
+   "id": "Kursus dasar HTML untuk menyusun struktur halaman web."
+  }
+ },
+ {
+  "id": "c-cp-css",
+  "cat": "courses",
+  "title": {
+   "en": "Learn CSS Basics",
+   "id": "Belajar Dasar CSS"
+  },
+  "sub": {
+   "en": "Codepolitan · 22 Jan 2024",
+   "id": "Codepolitan · 22 Jan 2024"
+  },
+  "text": {
+   "en": "Course on the basics of CSS for styling and laying out web pages.",
+   "id": "Kursus dasar CSS untuk mengatur tampilan dan tata letak halaman web."
+  }
+ },
+ {
+  "id": "c-cp-js",
+  "cat": "courses",
+  "title": {
+   "en": "Learn JavaScript",
+   "id": "Belajar JavaScript"
+  },
+  "sub": {
+   "en": "Codepolitan · 25 Jan 2024",
+   "id": "Codepolitan · 25 Jan 2024"
+  },
+  "text": {
+   "en": "Course on the basics of JavaScript for making web pages interactive.",
+   "id": "Kursus dasar JavaScript untuk membuat halaman web interaktif."
+  }
+ },
+ {
+  "id": "c-cp-oop",
+  "cat": "courses",
+  "title": {
+   "en": "Learn OOP Concepts in JavaScript",
+   "id": "Belajar Konsep OOP di JavaScript"
+  },
+  "sub": {
+   "en": "Codepolitan · 25 Jan 2024",
+   "id": "Codepolitan · 25 Jan 2024"
+  },
+  "text": {
+   "en": "Course on object-oriented programming (OOP) concepts in JavaScript.",
+   "id": "Kursus konsep pemrograman berorientasi objek (OOP) di JavaScript."
+  }
+ },
+ {
+  "id": "c-cp-dom",
+  "cat": "courses",
+  "title": {
+   "en": "Learn JavaScript DOM",
+   "id": "Belajar JavaScript DOM"
+  },
+  "sub": {
+   "en": "Codepolitan · 26 Oct 2026",
+   "id": "Codepolitan · 26 Okt 2026"
+  },
+  "text": {
+   "en": "Course on changing web page elements with the JavaScript DOM. I took it earlier; the certificate was downloaded again in October 2026.",
+   "id": "Kursus mengubah elemen halaman web dengan JavaScript DOM. Dipelajari sebelumnya; sertifikat diunduh ulang pada Oktober 2026."
+  }
+ },
+ {
+  "id": "c-cp-async",
+  "cat": "courses",
+  "title": {
+   "en": "Learn Asynchronous JavaScript",
+   "id": "Belajar JavaScript Asynchronous"
+  },
+  "sub": {
+   "en": "Codepolitan · 26 Oct 2026",
+   "id": "Codepolitan · 26 Okt 2026"
+  },
+  "text": {
+   "en": "Course on asynchronous JavaScript: callbacks, promises and async/await. I took it earlier; the certificate was downloaded again in October 2026.",
+   "id": "Kursus JavaScript asynchronous: callback, promise, dan async/await. Dipelajari sebelumnya; sertifikat diunduh ulang pada Oktober 2026."
+  }
+ },
+ {
+  "id": "c-cp-ajax",
+  "cat": "courses",
+  "title": {
+   "en": "Learn AJAX & Web API",
+   "id": "Belajar AJAX dan Web API"
+  },
+  "sub": {
+   "en": "Codepolitan · 26 Oct 2026",
+   "id": "Codepolitan · 26 Okt 2026"
+  },
+  "text": {
+   "en": "Course on fetching data from servers and Web APIs into a web page with AJAX. I took it earlier; the certificate was downloaded again in October 2026.",
+   "id": "Kursus mengambil data dari server dan Web API ke halaman web dengan AJAX. Dipelajari sebelumnya; sertifikat diunduh ulang pada Oktober 2026."
+  }
+ },
+ {
+  "id": "c-cp-mongo",
+  "cat": "courses",
+  "title": {
+   "en": "Learn MongoDB",
+   "id": "Belajar MongoDB"
+  },
+  "sub": {
+   "en": "Codepolitan · 27 Jan 2024",
+   "id": "Codepolitan · 27 Jan 2024"
+  },
+  "text": {
+   "en": "Course on the basics of MongoDB, a NoSQL database.",
+   "id": "Kursus dasar MongoDB, database NoSQL."
+  }
+ },
+ {
+  "id": "c-cp-react",
+  "cat": "courses",
+  "title": {
+   "en": "Learn ReactJS",
+   "id": "Belajar ReactJS"
+  },
+  "sub": {
+   "en": "Codepolitan · 22 Nov 2025",
+   "id": "Codepolitan · 22 Nov 2025"
+  },
+  "text": {
+   "en": "Course on the basics of building web interfaces with ReactJS.",
+   "id": "Kursus dasar membangun antarmuka web dengan ReactJS."
+  }
+ },
+ {
+  "id": "c-org-bem",
+  "cat": "org",
+  "title": {
+   "en": "BEM Kemakom UPI board certificate",
+   "id": "Sertifikat Kepengurusan BEM Kemakom UPI"
+  },
+  "sub": {
+   "en": "Staff, Technology Bureau · cabinet 2024–2025",
+   "id": "Staf Biro Teknologi · kabinet 2024–2025"
+  },
+  "text": {
+   "en": "Staff of the Technology Bureau, BEM Kemakom UPI, cabinet 2024–2025. I built and deployed event websites and features for the organization: Pelatek, Ilkom Challenge E-Sport, Wisuda Gelombang 3, Upgrading 3 and the DUDU reply feature.",
+   "id": "Staf Biro Teknologi BEM Kemakom UPI kabinet 2024–2025. Saya mengembangkan dan men-deploy website acara dan fitur organisasi: Pelatek, Ilkom Challenge E-Sport, Wisuda Gelombang 3, Upgrading 3, dan fitur balasan DUDU."
+  }
+ },
+ {
+  "id": "c-org-dpm",
+  "cat": "org",
+  "title": {
+   "en": "DPM Kemakom: Supervision Commission member",
+   "id": "DPM Kemakom: Anggota Komisi Pengawasan"
+  },
+  "sub": {
+   "en": "Term 2023/2024",
+   "id": "Periode 2023/2024"
+  },
+  "text": {
+   "en": "Member of the Supervision Commission of DPM Kemakom, 2023/2024. DPM is the student legislative body; its functions cover oversight, budgeting and legislation.",
+   "id": "Anggota Komisi Pengawasan DPM Kemakom periode 2023/2024. DPM adalah lembaga legislatif mahasiswa dengan fungsi pengawasan, anggaran, dan legislasi."
+  }
+ },
+ {
+  "id": "c-org-p2m",
+  "cat": "org",
+  "title": {
+   "en": "P2M 2025: Coordinator, Concept Sub-division",
+   "id": "P2M 2025: Koordinator Sub Divisi Konseptor"
+  },
+  "sub": {
+   "en": "BEM KEMA FPMIPA UPI · 16–22 Jan 2025",
+   "id": "BEM KEMA FPMIPA UPI · 16–22 Jan 2025"
+  },
+  "text": {
+   "en": "Coordinator of the Concept Sub-division in the P2M 2025 committee (BEM KEMA FPMIPA UPI), leading the team that designs the concept of the event.",
+   "id": "Koordinator Sub Divisi Konseptor pada kepanitiaan P2M 2025 (BEM KEMA FPMIPA UPI), memimpin tim yang merancang konsep kegiatan."
+  }
+ },
+ {
+  "id": "c-org-gdsc",
+  "cat": "org",
+  "title": {
+   "en": "Google Developer Student Clubs UPI, member",
+   "id": "Google Developer Student Clubs UPI, anggota"
+  },
+  "sub": {
+   "en": "2022–2023",
+   "id": "2022–2023"
+  },
+  "text": {
+   "en": "Member of Google Developer Student Clubs UPI, a student technology community, 2022–2023.",
+   "id": "Anggota Google Developer Student Clubs UPI, komunitas teknologi mahasiswa, 2022–2023."
+  }
+ }
+],
  "photos": [
   {
    "id": "telkom-team",
